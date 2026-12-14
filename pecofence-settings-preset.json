@@ -1,0 +1,109 @@
+{
+  "_comment": "Sanitized PecoFence v0.5.6+ reusable style preset (no machine-specific paths or personal items).",
+  "globalSettings": {
+    "theme": "dark",
+    "themeStyle": "fluent",
+    "customTheme": null,
+    "idleOpacity": 1.0,
+    "labelColor": "auto",
+    "titleAlign": "center",
+    "autostart": true,
+    "hideRealIcons": true,
+    "keepIconsHidden": true,
+    "hideInboxWhenIconsShown": true,
+    "quickHide.enabled": true,
+    "rollUp.hoverPeek": true,
+    "rollUp.hoverSpeed": "fast",
+    "rollUp.clickToExpand": false,
+    "rollUp.compactRolled": false,
+    "rollUp.hideCountAndChevron": true,
+    "rollUp.hideInactiveScrollbar": true,
+    "rollUp.titleOnHover": true,
+    "rollUp.switchTabOnHover": true,
+    "peek.enabled": true,
+    "peek.hotkey": "ctrlAltSpace",
+    "peek.dim": true
+  },
+  "fenceProfiles": {
+    "topDrawers": {
+      "targets": ["文件夹", "文件与文档"],
+      "options": {
+        "opacity": "transparent",
+        "transparentOnHover": true,
+        "titleColor": "white",
+        "titleSize": "small",
+        "titleOnHover": "default",
+        "iconSize": 32,
+        "spacing": "normal",
+        "iconAlign": "right",
+        "labelLines": 2,
+        "raiseOnHover": true,
+        "rolledUp": true
+      },
+      "placement": {
+        "y": 4,
+        "rightMarginPx": 16,
+        "gapBetweenDrawersPx": 4
+      }
+    },
+    "bottomPyramidRows": {
+      "topRowTitle": "高频常用",
+      "bottomRowTitle": "程序",
+      "options": {
+        "opacity": "transparent",
+        "transparentOnHover": true,
+        "titleOnHover": "never",
+        "iconSize": 24,
+        "spacing": "loose",
+        "iconAlign": "center",
+        "labelLines": 2,
+        "sort": "manual",
+        "raiseOnHover": false,
+        "rolledUp": false
+      },
+      "placement": {
+        "horizontalAlign": "workAreaCenter",
+        "bottomMarginPx": 38,
+        "gapBetweenRowsPx": 4,
+        "topRowShare": 0.35,
+        "maxRowWidthRatio": 0.85
+      }
+    }
+  },
+  "optionalShortcutChineseMap": {
+    "Google Chrome": "谷歌浏览器",
+    "Microsoft Edge": "微软浏览器",
+    "Brave": "勇敢浏览器",
+    "Firefox": "火狐浏览器",
+    "WeGame": "腾讯游戏",
+    "Steam": "蒸汽平台",
+    "uTools": "效率工具箱",
+    "Everything": "文件搜索",
+    "Telegram": "电报",
+    "v2rayN": "网络代理",
+    "Clash Verge": "网络代理",
+    "Antigravity": "反重力AI",
+    "Antigravity Tools": "反重力工具",
+    "Gemini": "双子星AI",
+    "DeepSeek Harness": "深度求索",
+    "Cursor": "代码AI",
+    "Visual Studio Code": "代码编辑",
+    "IntelliJ IDEA": "代码开发",
+    "Notepad++": "文本编辑",
+    "Typora": "笔记写作",
+    "Obsidian": "知识库",
+    "PotPlayer 64 bit": "视频播放",
+    "VLC media player": "视频播放",
+    "ImageGlass": "看图工具",
+    "XTerminal": "远程终端",
+    "Reqable": "抓包调试",
+    "DBX": "数据库",
+    "CrossDesk": "跨端远控",
+    "HiBit Uninstaller": "软件卸载",
+    "Peace": "耳机调音",
+    "Myth.Cool": "散热控制",
+    "NVIDIA App": "显卡控制",
+    "MSI Center": "微星中心",
+    "Panda": "熊猫工具"
+  }
+}

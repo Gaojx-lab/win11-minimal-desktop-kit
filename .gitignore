@@ -1,0 +1,6 @@
+# Local backups & machine-specific exports
+pecofence-saved-*.json
+*.bak
+*.log
+.DS_Store
+Thumbs.db
