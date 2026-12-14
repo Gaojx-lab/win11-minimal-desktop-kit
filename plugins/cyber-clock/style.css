@@ -1,0 +1,233 @@
+:root {
+  --primary: #00f5ff;
+  --secondary: #ff2a85;
+  --text-main: #e8fcff;
+  --text-dim: rgba(168, 240, 255, 0.72);
+  --glow-p: rgba(0, 245, 255, 0.55);
+  --glow-s: rgba(255, 42, 133, 0.45);
+  --glass-bg: rgba(7, 10, 22, 0.28);
+  --border-dim: rgba(0, 245, 255, 0.24);
+}
+body[data-palette="matrix"] {
+  --primary: #00ff88;
+  --secondary: #00d4ff;
+  --text-main: #e6fff2;
+  --text-dim: rgba(160, 255, 205, 0.72);
+  --glow-p: rgba(0, 255, 136, 0.55);
+  --glow-s: rgba(0, 212, 255, 0.40);
+  --glass-bg: rgba(4, 18, 12, 0.28);
+  --border-dim: rgba(0, 255, 136, 0.24);
+}
+body[data-palette="arasaka"] {
+  --primary: #ffb800;
+  --secondary: #ff2952;
+  --text-main: #fff6e0;
+  --text-dim: rgba(255, 218, 140, 0.76);
+  --glow-p: rgba(255, 184, 0, 0.55);
+  --glow-s: rgba(255, 41, 82, 0.48);
+  --glass-bg: rgba(22, 10, 12, 0.28);
+  --border-dim: rgba(255, 184, 0, 0.26);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Consolas", "Microsoft YaHei UI", sans-serif;
+  color: var(--text-main);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 2.5vmin, 14px);
+}
+
+.hud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(8px, 3vmin, 18px) clamp(12px, 4vmin, 26px);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-dim);
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+  overflow: hidden;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+body.no-frame .hud {
+  background: transparent;
+  border-color: transparent;
+  clip-path: none;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
+  opacity: 0.6;
+}
+body.no-glitch .scanlines { display: none; }
+
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.c-tl { top: 4px; left: 4px; border-top: 2px solid var(--primary); border-left: 2px solid var(--primary); box-shadow: -2px -2px 8px var(--glow-p); }
+.c-tr { top: 4px; right: 4px; border-top: 2px solid var(--secondary); border-right: 2px solid var(--secondary); box-shadow: 2px -2px 8px var(--glow-s); }
+.c-bl { bottom: 4px; left: 4px; border-bottom: 2px solid var(--secondary); border-left: 2px solid var(--secondary); box-shadow: -2px 2px 8px var(--glow-s); }
+.c-br { bottom: 4px; right: 4px; border-bottom: 2px solid var(--primary); border-right: 2px solid var(--primary); box-shadow: 2px 2px 8px var(--glow-p); }
+body.no-frame .corner { display: none; }
+
+.top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Consolas", "Bahnschrift", monospace;
+  font-size: clamp(9px, 2.6vw, 12px);
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  margin-bottom: clamp(2px, 1.5vh, 8px);
+  text-transform: uppercase;
+}
+.tag-wrap { display: flex; align-items: center; gap: 6px; }
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+.tz {
+  color: var(--secondary);
+  text-shadow: 0 0 8px var(--glow-s);
+  font-weight: 600;
+}
+
+.time-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(4px, 1.6vw, 10px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm {
+  position: relative;
+  font-size: clamp(32px, 18vw, 96px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  text-shadow:
+    -2px 0 0 var(--glow-s),
+    2px 0 0 var(--glow-p),
+    0 0 18px var(--glow-p),
+    0 0 34px rgba(0, 245, 255, 0.24);
+}
+.hm.glitching { animation: microGlitch 260ms steps(2, end); }
+
+.colon {
+  display: inline-block;
+  color: var(--primary);
+  margin: 0 1px;
+  transition: opacity 0.18s ease;
+}
+.colon.dim { opacity: 0.35; }
+
+.sec-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  transform: translateY(-6%);
+}
+.sec-label {
+  font-family: "Consolas", monospace;
+  font-size: clamp(8px, 2vw, 10px);
+  letter-spacing: 0.14em;
+  color: var(--secondary);
+  text-shadow: 0 0 6px var(--glow-s);
+}
+.sec {
+  font-size: clamp(16px, 6.2vw, 34px);
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 0 12px var(--glow-p);
+  line-height: 1;
+}
+.sec-box.hidden { display: none; }
+
+.laser-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.10);
+  margin: clamp(6px, 2.2vh, 12px) 0 clamp(5px, 1.8vh, 10px);
+  position: relative;
+  overflow: hidden;
+}
+.laser-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  box-shadow: 0 0 10px var(--primary);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.date-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(10px, 3vw, 14px);
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+.date-main {
+  font-family: "Consolas", "Bahnschrift", monospace;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.weekday-cn {
+  color: var(--primary);
+  font-weight: 600;
+  text-shadow: 0 0 10px var(--glow-p);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+@keyframes microGlitch {
+  0%   { transform: translate(0, 0); filter: none; }
+  25%  { transform: translate(-2px, 1px) skewX(-3deg); text-shadow: -4px 0 0 var(--secondary), 4px 0 0 var(--primary); }
+  50%  { transform: translate(2px, -1px) skewX(2deg); }
+  75%  { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+body.paused .dot { animation: none; }

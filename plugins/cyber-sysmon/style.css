@@ -1,0 +1,244 @@
+:root {
+  --primary: #00f5ff;
+  --secondary: #ff2a85;
+  --warn: #ffb800;
+  --ok: #00ff9d;
+  --text-main: #e8fcff;
+  --text-dim: rgba(168, 240, 255, 0.72);
+  --glow-p: rgba(0, 245, 255, 0.55);
+  --glow-s: rgba(255, 42, 133, 0.45);
+  --glass-bg: rgba(7, 10, 22, 0.28);
+  --border-dim: rgba(0, 245, 255, 0.24);
+  --track-bg: rgba(255, 255, 255, 0.10);
+}
+body[data-palette="matrix"] {
+  --primary: #00ff88;
+  --secondary: #00d4ff;
+  --text-main: #e6fff2;
+  --text-dim: rgba(160, 255, 205, 0.72);
+  --glow-p: rgba(0, 255, 136, 0.55);
+  --glow-s: rgba(0, 212, 255, 0.40);
+  --glass-bg: rgba(4, 18, 12, 0.28);
+  --border-dim: rgba(0, 255, 136, 0.24);
+}
+body[data-palette="arasaka"] {
+  --primary: #ffb800;
+  --secondary: #ff2952;
+  --text-main: #fff6e0;
+  --text-dim: rgba(255, 218, 140, 0.76);
+  --glow-p: rgba(255, 184, 0, 0.55);
+  --glow-s: rgba(255, 41, 82, 0.48);
+  --glass-bg: rgba(22, 10, 12, 0.28);
+  --border-dim: rgba(255, 184, 0, 0.26);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Consolas", "Microsoft YaHei UI", sans-serif;
+  color: var(--text-main);
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 2.2vmin, 14px);
+}
+
+.hud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(8px, 2.8vmin, 14px) clamp(12px, 3.6vmin, 20px);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-dim);
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+  overflow: hidden;
+}
+body.no-frame .hud {
+  background: transparent;
+  border-color: transparent;
+  clip-path: none;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
+  opacity: 0.6;
+}
+body.no-glitch .scanlines { display: none; }
+
+.corner { position: absolute; width: 12px; height: 12px; pointer-events: none; }
+.c-tl { top: 4px; left: 4px; border-top: 2px solid var(--primary); border-left: 2px solid var(--primary); box-shadow: -2px -2px 8px var(--glow-p); }
+.c-tr { top: 4px; right: 4px; border-top: 2px solid var(--secondary); border-right: 2px solid var(--secondary); box-shadow: 2px -2px 8px var(--glow-s); }
+.c-bl { bottom: 4px; left: 4px; border-bottom: 2px solid var(--secondary); border-left: 2px solid var(--secondary); box-shadow: -2px 2px 8px var(--glow-s); }
+.c-br { bottom: 4px; right: 4px; border-bottom: 2px solid var(--primary); border-right: 2px solid var(--primary); box-shadow: 2px 2px 8px var(--glow-p); }
+body.no-frame .corner { display: none; }
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Consolas", "Bahnschrift", monospace;
+  font-size: clamp(9px, 2.5vw, 12px);
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+.title-wrap { display: flex; align-items: center; gap: 6px; }
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+.btn-tm {
+  color: var(--secondary);
+  border: 1px solid rgba(255, 42, 133, 0.45);
+  background: rgba(255, 42, 133, 0.08);
+  padding: 1px 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-shadow: 0 0 6px var(--glow-s);
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-tm:hover {
+  background: rgba(255, 42, 133, 0.24);
+  box-shadow: 0 0 10px var(--glow-s);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 4px 0;
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.meter-label {
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+.meter-sub {
+  font-size: 10px;
+  color: var(--secondary);
+  margin-left: 6px;
+  text-shadow: 0 0 6px var(--glow-s);
+}
+.meter-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-shadow: 0 0 10px var(--glow-p);
+}
+.meter-val.warm { color: var(--warn); text-shadow: 0 0 10px rgba(255, 184, 0, 0.55); }
+.meter-val.hot  { color: var(--secondary); text-shadow: 0 0 10px var(--glow-s); }
+
+.track {
+  width: 100%;
+  height: 5px;
+  background: var(--track-bg);
+  position: relative;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), #66ffff);
+  box-shadow: 0 0 10px var(--glow-p);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+.fill.warm {
+  background: linear-gradient(90deg, var(--primary), var(--warn));
+  box-shadow: 0 0 10px rgba(255, 184, 0, 0.55);
+}
+.fill.hot {
+  background: linear-gradient(90deg, var(--warn), var(--secondary));
+  box-shadow: 0 0 10px var(--glow-s);
+}
+
+.drives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.drive-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: rgba(0, 245, 255, 0.05);
+  border-left: 2px solid var(--border-dim);
+  padding: 3px 7px;
+}
+body.no-frame .drive-card { background: transparent; }
+.drive-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Consolas", monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.drive-letter { color: var(--primary); font-weight: 700; }
+.drive-free { color: var(--text-main); font-variant-numeric: tabular-nums; }
+.drive-track { width: 100%; height: 3px; background: var(--track-bg); overflow: hidden; }
+.drive-fill { height: 100%; width: 0%; background: var(--primary); box-shadow: 0 0 6px var(--glow-p); transition: width 0.5s ease; }
+.drive-fill.low { background: var(--secondary); box-shadow: 0 0 6px var(--glow-s); }
+
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Consolas", "Bahnschrift", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 4px;
+}
+.ip-btn {
+  color: var(--primary);
+  cursor: pointer;
+  text-shadow: 0 0 8px var(--glow-p);
+}
+.ip-btn.copied {
+  color: var(--ok);
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.6);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+body.paused .dot { animation: none; }

@@ -1,0 +1,53 @@
+{
+  "id": "cyber-sysmon",
+  "version": "1.0.0",
+  "api": 3,
+  "layer": "web",
+  "name": {
+    "en": "Cyberpunk HUD System Monitor",
+    "zh-CN": "赛博朋克 HUD 系统监控"
+  },
+  "description": {
+    "en": "Cyberpunk neon HUD telemetry monitor for CPU, RAM, GPU load & temperature, disk free space, local IP copy, and one-click Task Manager.",
+    "zh-CN": "配套赛博朋克 HUD 电脑运行监控：实时 CPU、内存、显卡负载与温度、磁盘剩余空间、本机 IP 点击复制与一键打开任务管理器。"
+  },
+  "author": "Gaojx-lab",
+  "minPecoFence": "0.5.2",
+  "permissions": {
+    "clipboard": "write"
+  },
+  "settings": [
+    {
+      "key": "palette",
+      "type": "choice",
+      "label": {
+        "en": "Neon palette",
+        "zh-CN": "霓虹配色"
+      },
+      "default": "cyber",
+      "options": [
+        { "value": "cyber", "label": { "en": "Electric Cyan + Magenta", "zh-CN": "电光青 + 赛博洋红" } },
+        { "value": "matrix", "label": { "en": "Matrix Emerald", "zh-CN": "矩阵翠绿" } },
+        { "value": "arasaka", "label": { "en": "Arasaka Amber + Red", "zh-CN": "荒坂琥珀金" } }
+      ]
+    },
+    {
+      "key": "glitchFx",
+      "type": "switch",
+      "label": {
+        "en": "Scanline FX",
+        "zh-CN": "赛博扫描线动效"
+      },
+      "default": true
+    },
+    {
+      "key": "showFrame",
+      "type": "switch",
+      "label": {
+        "en": "HUD corner brackets",
+        "zh-CN": "显示 HUD 四角框线"
+      },
+      "default": true
+    }
+  ]
+}

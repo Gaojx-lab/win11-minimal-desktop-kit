@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyberpunk HUD Weather</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-palette="cyber">
+  <div class="stage">
+    <div class="hud">
+      <div class="scanlines"></div>
+      <div class="corner c-tl"></div>
+      <div class="corner c-tr"></div>
+      <div class="corner c-bl"></div>
+      <div class="corner c-br"></div>
+
+      <div class="top-bar">
+        <span class="city-wrap"><span class="dot"></span><span>WX //</span><span class="city-name" id="cityName">北京</span></span>
+        <span class="sync-time" id="syncTime" title="点击刷新">SYNC --:--</span>
+      </div>
+
+      <div class="main-row">
+        <div class="hero-left">
+          <div class="wx-icon" id="wxIcon" aria-hidden="true"></div>
+          <div class="temp-block">
+            <div class="temp-val" id="tempVal">--°</div>
+            <div class="cond-text" id="condText">正在扫描气象...</div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="cell">
+            <span class="cell-k">FEELS</span>
+            <span class="cell-v" id="feelsVal">--°</span>
+          </div>
+          <div class="cell">
+            <span class="cell-k">RANGE</span>
+            <span class="cell-v" id="rangeVal">-- / --</span>
+          </div>
+          <div class="cell">
+            <span class="cell-k">HUMID</span>
+            <span class="cell-v" id="humidVal">--%</span>
+          </div>
+          <div class="cell">
+            <span class="cell-k">AQI</span>
+            <span class="cell-v" id="aqiVal">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span class="wind-txt" id="windVal">WIND -- km/h</span>
+        <span class="status-txt" id="statusVal">OPEN-METEO // LIVE</span>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

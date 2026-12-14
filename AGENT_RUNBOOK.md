@@ -23,9 +23,9 @@
 
 ```text
 +----+--------------------------------------------------------------+
-|    |                                       [ 文件夹 ] [ 文件与文档 ] |  <- 右上顶边(y=4)卷起细条，文字居中，悬停150ms自动展开并浮出
-| 左 |                                                              |
-| 侧 |                                                              |
+|    | [ 赛博 HUD 时钟 ]                     [ 文件夹 ] [ 文件与文档 ] |  <- 右上顶边(y=4)卷起细条，文字居中，悬停150ms自动展开并浮出
+| 左 | [ 赛博 HUD 天气 ]                                             |  <- 左上三联赛博 HUD (x=36, w=380, 间距8px)，纯透明无外框
+| 侧 | [ 赛博系统监控  ]                                             |
 | 透 |                    干净无遮挡的主壁纸展示区                    |
 | 明 |                                                              |
 | 竖 |                                                              |
@@ -120,6 +120,18 @@ pwsh -File ".\apply-pecofence-layout.ps1" -InstallDir "D:\Program Files\PecoFenc
     - 采集目标机真实活跃信号：当前运行进程 + 任务栏固定项 + 注册表 `BAM` 最后运行时间 + `C:\Windows\Prefetch` 最后运行时间。
     - 分别对上行和下行执行 **Center-Out（中心向外对称扩散）** 排列：最高频放正中央，次高频交替放在右一、左一、右二、左二……
     - **写入避坑（关键！）**：PecoFence 手动排序不仅看 `fence.items` 数组顺序，还依赖每个 `ItemRef` 里的 **`manualIndex`（0..N-1）**，必须同步重写 `manualIndex`；且在左侧有竖排任务栏时，`config import` 可能会把 `rect.x` 向左偏移一个任务栏宽度，因此**必须在 `config import` 之后再次调用 `fence move` 校正两行 X/Y 坐标**！
+
+### 步骤 4.5（可选）：部署左上角三联赛博朋克 HUD 插件
+
+仓库内 `plugins/` 目录自带 3 款零额外进程的 PecoFence 本地 Web 插件：
+- `plugins/cyber-clock`：赛博朋克 HUD 时钟（零权限）
+- `plugins/cyber-weather`：赛博朋克 HUD 天气（Open-Meteo 免 Key 实时天气与 AQI，右键“插件设置”可改城市）
+- `plugins/cyber-sysmon`：赛博朋克 HUD 系统监控（CPU / 内存 / GPU 负载与温度 / 磁盘 / 本机 IP 复制 / 一键任务管理器）
+
+部署步骤：
+1. 将仓库 `plugins/` 下的 3 个子目录复制到 `<InstallDir>\plugins\`；
+2. 引导用户在 PecoFence 托盘菜单 **设置 -> 小工具 -> 加载本地插件…** 中，依次选中每个子目录（**必须选中直接包含 `plugin.json` 和 `README.md` 的子目录**）并点击添加到桌面（PecoFence 出于安全机制要求用户本人确认权限，不可绕过）；
+3. 添加完成后，重新执行一次 `apply-pecofence-layout.ps1`，脚本会自动识别这 3 块赛博 HUD 格子并去除外框底板/外部标题行，按左对齐同宽 `380px`、上下间距 `8px` 自动排成整齐的左上角三联仪表盘。
 
 ### 步骤 5：验收与双保险备份
 

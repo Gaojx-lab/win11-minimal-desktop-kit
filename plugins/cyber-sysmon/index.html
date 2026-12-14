@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyberpunk HUD System Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-palette="cyber">
+  <div class="stage">
+    <div class="hud">
+      <div class="scanlines"></div>
+      <div class="corner c-tl"></div>
+      <div class="corner c-tr"></div>
+      <div class="corner c-bl"></div>
+      <div class="corner c-br"></div>
+
+      <div class="top-bar">
+        <span class="title-wrap"><span class="dot"></span><span>SYS // TELEMETRY</span></span>
+        <span class="btn-tm" id="btnTaskmgr" title="打开任务管理器">TASKMGR</span>
+      </div>
+
+      <div class="bars">
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-label">CPU LOAD</span>
+            <span class="meter-val" id="cpuVal">--%</span>
+          </div>
+          <div class="track"><div class="fill" id="cpuFill"></div></div>
+        </div>
+
+        <div class="meter">
+          <div class="meter-head">
+            <span class="meter-label">MEMORY</span>
+            <span class="meter-val" id="memVal">--%</span>
+          </div>
+          <div class="track"><div class="fill" id="memFill"></div></div>
+        </div>
+
+        <div class="meter" id="gpuMeter">
+          <div class="meter-head">
+            <span><span class="meter-label">GPU</span><span class="meter-sub" id="gpuTemp"></span></span>
+            <span class="meter-val" id="gpuVal">--%</span>
+          </div>
+          <div class="track"><div class="fill" id="gpuFill"></div></div>
+        </div>
+      </div>
+
+      <div class="drives" id="drives"></div>
+
+      <div class="bottom-bar">
+        <span class="ip-btn" id="ipBtn" title="点击复制本机 IP">IP --</span>
+        <span>LIVE // 2S</span>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

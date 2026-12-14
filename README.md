@@ -5,6 +5,7 @@
 在不修改系统核心文件、不注入桌面进程的前提下，用约 **3–25 MB** 内存复现：
 
 - **侧边透明竖排任务栏**（Windows 11 原生侧边任务栏 + `TranslucentTB`）
+- **左上角三联赛博朋克 HUD 仪表盘**（零额外进程，内置 `cyber-clock` 时钟 + `cyber-weather` 免 Key 天气/AQI + `cyber-sysmon` CPU/内存/显卡温度/磁盘监控，3 套赛博霓虹配色一键切换）
 - **右上角双顶栏悬停折叠抽屉**（`文件夹` / `文件与文档`，标题居中白字、纯透明底、150ms 悬停展开并浮出）
 - **底部“上短下长”梯形居中纯透明双行图标阵**（`高频常用` + `程序`，无标题栏占位）
 - **客观使用频率居中扩散排序**（读取目标机运行进程 / 任务栏固定项 / BAM / Prefetch，中心最高频向两侧对称递减）
@@ -14,11 +15,14 @@
 
 ## 目录说明
 
-| 文件 | 说明 |
+| 文件 / 目录 | 说明 |
 | :--- | :--- |
 | [AGENT_RUNBOOK.md](./AGENT_RUNBOOK.md) | 写给任意 AI Agent 的端到端执行手册（含探测步骤、红线约束、踩坑避雷表与验收清单） |
-| [apply-pecofence-layout.ps1](./apply-pecofence-layout.ps1) | 跨分辨率 / DPI 自适应 PowerShell 自动化脚本，支持 `-DryRun` 预演与 `-RenameToChinese` 安全汉化 |
+| [apply-pecofence-layout.ps1](./apply-pecofence-layout.ps1) | 跨分辨率 / DPI 自适应 PowerShell 自动化脚本，自动排版底部双行、右上抽屉与左上三联赛博 HUD，支持 `-DryRun` 与 `-RenameToChinese` |
 | [pecofence-settings-preset.json](./pecofence-settings-preset.json) | 脱敏的 PecoFence v0.5.6+ 全局样式预设与常见英文快捷方式中文词典 |
+| [plugins/cyber-clock](./plugins/cyber-clock) | 赛博朋克 HUD 桌面时钟（零权限、电光青/洋红双色辉光、秒级激光条、自动暂停省电） |
+| [plugins/cyber-weather](./plugins/cyber-weather) | 赛博朋克 HUD 实时天气（Open-Meteo 免 Key、温度/体感/高低温/湿度/风速/AQI 分级警报） |
+| [plugins/cyber-sysmon](./plugins/cyber-sysmon) | 赛博朋克 HUD 系统监控（CPU/内存/GPU 负载与温度、磁盘空间、点击复制 IP、一键任务管理器） |
 
 ---
 

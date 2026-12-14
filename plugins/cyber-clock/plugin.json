@@ -1,0 +1,69 @@
+{
+  "id": "cyber-clock",
+  "version": "1.0.0",
+  "api": 3,
+  "layer": "web",
+  "name": {
+    "en": "Cyberpunk HUD Clock",
+    "zh-CN": "赛博朋克 HUD 时钟"
+  },
+  "description": {
+    "en": "Zero-permission neon cyberpunk HUD clock with chromatic glow, laser seconds bar, and auto-pause when hidden.",
+    "zh-CN": "零权限纯本地赛博朋克 HUD 桌面时钟：电光青/洋红双色霓虹辉光、秒级激光进度条、轻微故障扫描线，被遮挡时自动暂停省电。"
+  },
+  "author": "Gaojx-lab",
+  "minPecoFence": "0.5.1",
+  "permissions": {},
+  "settings": [
+    {
+      "key": "palette",
+      "type": "choice",
+      "label": {
+        "en": "Neon palette",
+        "zh-CN": "霓虹配色"
+      },
+      "default": "cyber",
+      "options": [
+        { "value": "cyber", "label": { "en": "Electric Cyan + Magenta", "zh-CN": "电光青 + 赛博洋红" } },
+        { "value": "matrix", "label": { "en": "Matrix Emerald", "zh-CN": "矩阵翠绿" } },
+        { "value": "arasaka", "label": { "en": "Arasaka Amber + Red", "zh-CN": "荒坂琥珀金" } }
+      ]
+    },
+    {
+      "key": "tag",
+      "type": "text",
+      "label": {
+        "en": "HUD top label",
+        "zh-CN": "顶部 HUD 标识"
+      },
+      "default": "GAOJX // LAB"
+    },
+    {
+      "key": "showSeconds",
+      "type": "switch",
+      "label": {
+        "en": "Show seconds",
+        "zh-CN": "显示秒数"
+      },
+      "default": true
+    },
+    {
+      "key": "glitchFx",
+      "type": "switch",
+      "label": {
+        "en": "Cyber glitch & scanline FX",
+        "zh-CN": "赛博故障与扫描线动效"
+      },
+      "default": true
+    },
+    {
+      "key": "showFrame",
+      "type": "switch",
+      "label": {
+        "en": "HUD corner brackets",
+        "zh-CN": "显示 HUD 四角框线"
+      },
+      "default": true
+    }
+  ]
+}

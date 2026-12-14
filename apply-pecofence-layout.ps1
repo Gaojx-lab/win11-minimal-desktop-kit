@@ -201,6 +201,21 @@ if ($botCount -gt 0) {
 }
 Write-Host "Top-right drawers detected: $(($drawerFences.title) -join ', ')"
 
+# Detect optional left-column Cyberpunk HUD plugin fences
+$hudSpecs = @(
+    @{ Pattern='时钟|Clock';   Height=176 },
+    @{ Pattern='天气|Weather'; Height=166 },
+    @{ Pattern='监控|Monitor'; Height=224 }
+)
+$hudFences = @()
+foreach ($hs in $hudSpecs) {
+    $hf = $allFences | Where-Object { $_.title -match $hs.Pattern } | Select-Object -First 1
+    if ($hf) { $hudFences += [PSCustomObject]@{ Id=$hf.id; Title=$hf.title; Height=$hs.Height } }
+}
+if ($hudFences.Count -gt 0) {
+    Write-Host "Left-column Cyber HUD widgets detected: $(($hudFences.Title) -join ', ')"
+}
+
 # Plan optional Chinese renames (.lnk ONLY)
 $chineseMap = @{}
 $preset.optionalShortcutChineseMap.PSObject.Properties | ForEach-Object { $chineseMap[$_.Name] = $_.Value }
@@ -364,6 +379,23 @@ Remove-Item $tmpExp, $tmpImp -Force -ErrorAction SilentlyContinue
 & $cli fence move $botFence.id --x $botX --y $botY | Out-Null
 if ($fTopInfo) {
     & $cli fence move $topFence.id --x $topX --y $topY | Out-Null
+}
+
+# Align optional left-column Cyberpunk HUD widgets (if installed by user)
+if ($hudFences.Count -gt 0) {
+    Write-Host ">>> Aligning $($hudFences.Count) left-column Cyber HUD widget(s)..."
+    $hudX = $workX + 36
+    $hudY = $workY + 32
+    $hudW = 380
+    $hudGap = 8
+    foreach ($hf in $hudFences) {
+        & $cli fence set $hf.Id opacity transparent | Out-Null
+        & $cli fence set $hf.Id transparentOnHover true | Out-Null
+        & $cli fence set $hf.Id titleOnHover never | Out-Null
+        & $cli fence resize $hf.Id --w $hudW --h $hf.Height | Out-Null
+        & $cli fence move $hf.Id --x $hudX --y $hudY | Out-Null
+        $hudY += $hf.Height + $hudGap
+    }
 }
 
 # ==============================================================================

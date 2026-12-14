@@ -1,0 +1,66 @@
+{
+  "id": "cyber-weather",
+  "version": "1.0.0",
+  "api": 3,
+  "layer": "web",
+  "name": {
+    "en": "Cyberpunk HUD Weather",
+    "zh-CN": "赛博朋克 HUD 天气"
+  },
+  "description": {
+    "en": "Cyberpunk neon HUD weather widget powered by keyless Open-Meteo (temperature, feels-like, range, humidity, wind, and AQI).",
+    "zh-CN": "配套赛博朋克 HUD 桌面天气插件：免 Key 实时天气、体感温度、高低温、湿度、风速与 AQI 空气质量，与赛博时钟配色统一。"
+  },
+  "author": "Gaojx-lab",
+  "minPecoFence": "0.5.1",
+  "permissions": {
+    "network": [
+      "api.open-meteo.com",
+      "geocoding-api.open-meteo.com",
+      "air-quality-api.open-meteo.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "city",
+      "type": "text",
+      "label": {
+        "en": "City name (Chinese or English)",
+        "zh-CN": "城市名称（支持中英文）"
+      },
+      "default": "北京"
+    },
+    {
+      "key": "palette",
+      "type": "choice",
+      "label": {
+        "en": "Neon palette",
+        "zh-CN": "霓虹配色"
+      },
+      "default": "cyber",
+      "options": [
+        { "value": "cyber", "label": { "en": "Electric Cyan + Magenta", "zh-CN": "电光青 + 赛博洋红" } },
+        { "value": "matrix", "label": { "en": "Matrix Emerald", "zh-CN": "矩阵翠绿" } },
+        { "value": "arasaka", "label": { "en": "Arasaka Amber + Red", "zh-CN": "荒坂琥珀金" } }
+      ]
+    },
+    {
+      "key": "glitchFx",
+      "type": "switch",
+      "label": {
+        "en": "Scanline FX",
+        "zh-CN": "赛博扫描线动效"
+      },
+      "default": true
+    },
+    {
+      "key": "showFrame",
+      "type": "switch",
+      "label": {
+        "en": "HUD corner brackets",
+        "zh-CN": "显示 HUD 四角框线"
+      },
+      "default": true
+    }
+  ]
+}

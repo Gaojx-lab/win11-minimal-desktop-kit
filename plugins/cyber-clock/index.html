@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyberpunk HUD Clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-palette="cyber">
+  <div class="stage">
+    <div class="hud">
+      <div class="scanlines"></div>
+      <div class="corner c-tl"></div>
+      <div class="corner c-tr"></div>
+      <div class="corner c-bl"></div>
+      <div class="corner c-br"></div>
+
+      <div class="top-bar">
+        <span class="tag-wrap"><span class="dot"></span><span id="tag">GAOJX // LAB</span></span>
+        <span class="tz" id="tz">UTC+8</span>
+      </div>
+
+      <div class="time-row">
+        <div class="hm" id="hm">
+          <span id="hh">00</span><span class="colon" id="colon">:</span><span id="mm">00</span>
+        </div>
+        <div class="sec-box" id="secBox">
+          <span class="sec-label">SEC</span>
+          <span class="sec" id="ss">00</span>
+        </div>
+      </div>
+
+      <div class="laser-track"><div class="laser-fill" id="laser"></div></div>
+
+      <div class="date-row">
+        <span class="date-main" id="dateMain">2026.12.14</span>
+        <span id="dayEn">MON</span>
+        <span class="weekday-cn" id="dayCn">星期一</span>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
