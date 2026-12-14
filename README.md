@@ -29,7 +29,7 @@
 在新的 Windows 11 电脑上克隆本仓库：
 
 ```powershell
-git clone https://github.com/gaojx-ai/win11-minimal-desktop-kit.git
+git clone https://github.com/Gaojx-lab/win11-minimal-desktop-kit.git
 cd win11-minimal-desktop-kit
 ```
 
